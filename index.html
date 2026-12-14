@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daping Guo — Mobile Application Architect &amp; Agentic AI Practitioner</title>
+  <link rel="icon" type="image/jpeg" href="avatar.jpg" />
   <meta name="description" content="Resume of Daping Guo — Mobile Application Architect &amp; Agentic AI Practitioner (Kotlin, Jetpack Compose, Coroutines/Flow, Clean Architecture, Claude Code + MCP)." />
   <style>
     :root {
@@ -72,6 +73,25 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 18px;
       margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .header-info {
+      min-width: 0;
+      flex: 1;
     }
 
     h1 {
@@ -202,6 +222,15 @@
       h1 {
         font-size: 25px;
       }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .avatar {
+        width: 72px;
+        height: 72px;
+      }
     }
 
     @media print {
@@ -236,11 +265,14 @@
 
   <main class="page">
     <header>
-      <h1>Daping Guo</h1>
-      <div class="headline">Mobile Application Architect &amp; Agentic AI Practitioner</div>
-      <div class="links">
-        <span>LinkedIn: <a href="https://www.linkedin.com/in/guodaping/" target="_blank" rel="noopener">linkedin.com/in/guodaping</a></span>
-        <span>GitHub: <a href="https://github.com/liulinke" target="_blank" rel="noopener">github.com/liulinke</a></span>
+      <img class="avatar" src="avatar.jpg" alt="Daping Guo" />
+      <div class="header-info">
+        <h1>Daping Guo</h1>
+        <div class="headline">Mobile Application Architect &amp; Agentic AI Practitioner</div>
+        <div class="links">
+          <span>LinkedIn: <a href="https://www.linkedin.com/in/guodaping/" target="_blank" rel="noopener">linkedin.com/in/guodaping</a></span>
+          <span>GitHub: <a href="https://github.com/liulinke" target="_blank" rel="noopener">github.com/liulinke</a></span>
+        </div>
       </div>
     </header>
 
