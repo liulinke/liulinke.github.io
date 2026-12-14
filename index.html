@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daping Guo — Mobile Application Architect &amp; Agentic AI Practitioner</title>
   <link rel="icon" type="image/jpeg" href="avatar.jpg" />
-  <meta name="description" content="Resume of Daping Guo — Mobile Application Architect &amp; Agentic AI Practitioner (Kotlin, Jetpack Compose, Coroutines/Flow, Clean Architecture, Claude Code + MCP)." />
+  <meta name="description" content="Resume of Daping Guo (郭大平) — Mobile Application Architect &amp; Agentic AI Practitioner (Kotlin, Jetpack Compose, Coroutines/Flow, Clean Architecture, LangChain/LangGraph, Claude Code + MCP)." />
   <style>
     :root {
       --bg: #f8fafc;
@@ -25,12 +25,12 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      padding: 32px 16px 48px;
+      padding: 28px 16px 48px;
     }
 
     .toolbar {
@@ -38,9 +38,11 @@
       margin: 0 auto 12px;
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
     }
 
-    .print-btn {
+    .tool-btn {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -53,10 +55,17 @@
       transition: all 0.15s ease;
     }
 
-    .print-btn:hover {
+    .tool-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    .tool-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
     }
 
     .page {
@@ -65,22 +74,22 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 44px 48px;
+      padding: 40px 46px;
       box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
     }
 
     header {
       border-bottom: 1px solid var(--border);
-      padding-bottom: 18px;
-      margin-bottom: 22px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
       gap: 20px;
     }
 
     .avatar {
-      width: 84px;
-      height: 84px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center 20%;
@@ -95,7 +104,7 @@
     }
 
     h1 {
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
@@ -103,18 +112,18 @@
     }
 
     .headline {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--accent);
       margin-top: 4px;
     }
 
     .links {
-      margin-top: 10px;
+      margin-top: 9px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 18px;
-      font-size: 13.5px;
+      gap: 6px 16px;
+      font-size: 13px;
       color: var(--muted);
     }
 
@@ -131,7 +140,7 @@
     }
 
     section {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     section:last-child {
@@ -144,13 +153,13 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--subtle);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       padding-bottom: 4px;
       border-bottom: 1px solid var(--border);
     }
 
     .summary {
-      font-size: 14.5px;
+      font-size: 14px;
       color: #1e293b;
     }
 
@@ -158,8 +167,8 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 14px;
+      gap: 5px;
+      font-size: 13.8px;
       color: #1e293b;
     }
 
@@ -168,7 +177,7 @@
     }
 
     .role {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .role:last-child {
@@ -181,17 +190,17 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 4px 12px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .role-title {
-      font-size: 15px;
+      font-size: 14.8px;
       font-weight: 600;
       color: var(--text);
     }
 
     .role-period {
-      font-size: 13px;
+      font-size: 12.8px;
       color: var(--subtle);
       font-weight: 500;
       white-space: nowrap;
@@ -199,16 +208,28 @@
 
     .bullets {
       padding-left: 18px;
-      font-size: 14px;
+      font-size: 13.8px;
       color: #1e293b;
     }
 
     .bullets li {
-      margin-bottom: 4px;
+      margin-bottom: 3.5px;
     }
 
     .bullets li:last-child {
       margin-bottom: 0;
+    }
+
+    .lang-view {
+      display: none;
+    }
+
+    body[data-lang="en"] .lang-en {
+      display: block;
+    }
+
+    body[data-lang="zh"] .lang-zh {
+      display: block;
     }
 
     @media (max-width: 640px) {
@@ -216,16 +237,16 @@
         padding: 16px 10px 32px;
       }
       .page {
-        padding: 28px 22px;
+        padding: 26px 20px;
         border-radius: 8px;
       }
       h1 {
-        font-size: 25px;
+        font-size: 24px;
       }
       header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 14px;
+        gap: 12px;
       }
       .avatar {
         width: 72px;
@@ -235,11 +256,13 @@
 
     @media print {
       @page {
-        margin: 12mm 14mm;
+        size: A4;
+        margin: 11mm 13mm;
       }
       body {
         background: #ffffff;
         padding: 0;
+        line-height: 1.48;
       }
       .toolbar {
         display: none;
@@ -251,6 +274,20 @@
         padding: 0;
         max-width: 100%;
       }
+      header {
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+      }
+      .avatar {
+        width: 74px;
+        height: 74px;
+      }
+      section {
+        margin-bottom: 14px;
+      }
+      .role {
+        margin-bottom: 10px;
+      }
       a {
         color: inherit !important;
         text-decoration: none !important;
@@ -258,18 +295,22 @@
     }
   </style>
 </head>
-<body>
+<body data-lang="en">
   <div class="toolbar">
-    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    <button id="btn-en" class="tool-btn active" onclick="setLang('en', true)">English</button>
+    <button id="btn-zh" class="tool-btn" onclick="setLang('zh', true)">中文</button>
+    <button id="btn-print" class="tool-btn" onclick="window.print()">Print / Save PDF</button>
   </div>
 
-  <main class="page">
+  <!-- English Resume (Default) -->
+  <main class="page lang-view lang-en">
     <header>
       <img class="avatar" src="avatar.jpg" alt="Daping Guo" />
       <div class="header-info">
         <h1>Daping Guo</h1>
         <div class="headline">Mobile Application Architect &amp; Agentic AI Practitioner</div>
         <div class="links">
+          <span>Email: <a href="mailto:guodaping@gmail.com">guodaping@gmail.com</a></span>
           <span>LinkedIn: <a href="https://www.linkedin.com/in/guodaping/" target="_blank" rel="noopener">linkedin.com/in/guodaping</a></span>
           <span>GitHub: <a href="https://github.com/liulinke" target="_blank" rel="noopener">github.com/liulinke</a></span>
         </div>
@@ -279,7 +320,7 @@
     <section>
       <h2>Summary</h2>
       <p class="summary">
-        20+ years in software engineering, with the last decade focused on Android architecture. Specialized in building modular, high-performance Android apps with <strong>Kotlin, Jetpack Compose, Coroutines/Flow, and Clean Architecture</strong>, and accelerating team delivery through <strong>Claude Code + MCP</strong> AI-assisted workflows. Experienced working in collaborative, English-speaking global teams.
+        20+ years in software engineering, with the last decade focused on Android architecture. Specialized in building modular, high-performance Android apps with <strong>Kotlin, Jetpack Compose, Coroutines/Flow, and Clean Architecture</strong>, and accelerating engineering delivery through <strong>Agentic AI workflows (LangChain, LangGraph, Claude Code, Antigravity, MCP)</strong>. Experienced working in collaborative, English-speaking global teams.
       </p>
     </section>
 
@@ -287,7 +328,7 @@
       <h2>Core Skills</h2>
       <ul class="skills-list">
         <li><strong>Android:</strong> Kotlin (2.x), Jetpack Compose, Coroutines/Flow, Clean Architecture, MVVM, Modularization, Room, Unit Testing, Performance Optimization</li>
-        <li><strong>AI &amp; ML:</strong> LangChain, LangGraph, Claude Code, Antigravity, Model Context Protocol (MCP), AI-Assisted Engineering, On-Device ML (OpenGL / Shaders)</li>
+        <li><strong>AI &amp; ML:</strong> LangChain, LangGraph, Claude Code, Antigravity, Model Context Protocol (MCP), AI-Assisted Engineering, On-Device ML</li>
         <li><strong>Languages &amp; Practices:</strong> Kotlin, Java, Python, JavaScript | Agile/Scrum, Code Review Standards</li>
       </ul>
     </section>
@@ -322,7 +363,7 @@
           <div class="role-period">2015 — 2021</div>
         </div>
         <ul class="bullets">
-          <li><strong>Polarr Image Editor (2017–2019):</strong> Primary Android developer; ran real-time on-device ML models via OpenGL and custom shaders with zero server round trips.</li>
+          <li><strong>Polarr Image Editor (2017–2019):</strong> Primary Android developer; ran real-time on-device ML models directly on mobile with zero server round trips.</li>
           <li><strong>CSC IoT (2019–2021) &amp; Trustnote (2016–2018):</strong> Primary developer / Android Team Lead delivering Kotlin + Coroutines IoT apps, a crypto mobile wallet, and reusable Android SDKs.</li>
           <li><strong>IoV &amp; AI Apps:</strong> Built an Android vehicle central-control data platform (OBD/sensors) and AI web/mobile apps for startups.</li>
         </ul>
@@ -357,5 +398,136 @@
       </ul>
     </section>
   </main>
+
+  <!-- Chinese Resume -->
+  <main class="page lang-view lang-zh">
+    <header>
+      <img class="avatar" src="avatar.jpg" alt="郭大平" />
+      <div class="header-info">
+        <h1>郭大平</h1>
+        <div class="headline">移动应用架构师（Android） &amp; Agentic AI 工程师</div>
+        <div class="links">
+          <span>邮箱：<a href="mailto:guodaping@gmail.com">guodaping@gmail.com</a></span>
+          <span>LinkedIn：<a href="https://www.linkedin.com/in/guodaping/" target="_blank" rel="noopener">linkedin.com/in/guodaping</a></span>
+          <span>GitHub：<a href="https://github.com/liulinke" target="_blank" rel="noopener">github.com/liulinke</a></span>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>个人简介</h2>
+      <p class="summary">
+        拥有 20+ 年软件研发经验，近 10 年深耕 Android 移动应用架构。擅长使用 <strong>Kotlin、Jetpack Compose、Coroutines/Flow 与 Clean Architecture</strong> 构建模块化、高性能的现代 Android 应用；同时具备扎实的 <strong>Agentic AI 工程落地经验（LangChain、LangGraph、Claude Code、Antigravity、MCP）</strong>，曾为研发团队搭建 AI 辅助编码与评审流程。英语流利，具备长期海外驻场与英文跨国敏捷团队协作经验。
+      </p>
+    </section>
+
+    <section>
+      <h2>核心技能</h2>
+      <ul class="skills-list">
+        <li><strong>Android 架构：</strong>Kotlin (2.x)、Jetpack Compose、Coroutines/Flow、Clean Architecture、MVVM、模块化架构、Room、单元测试、性能优化</li>
+        <li><strong>AI 与 Agent 工程：</strong>LangChain、LangGraph、Claude Code、Antigravity、Model Context Protocol (MCP)、AI 辅助研发工作流、On-Device ML</li>
+        <li><strong>语言与工程实践：</strong>Kotlin、Java、Python、JavaScript｜英文工作环境、Agile/Scrum、代码评审规范</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>工作经历</h2>
+
+      <article class="role">
+        <div class="role-header">
+          <div class="role-title">独立研发 · Agentic AI &amp; Android 工程师</div>
+          <div class="role-period">2026.07 — 至今</div>
+        </div>
+        <ul class="bullets">
+          <li>深入研究并构建基于 <strong>LangChain、LangGraph</strong> 的 AI Agent 应用，结合 <strong>Claude Code、Antigravity、MCP</strong> 探索 AI 辅助编码与工程自动化工作流。</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-header">
+          <div class="role-title">LTTS — T-Mobile DIA 项目 · 移动应用架构师（武汉 · 远程）</div>
+          <div class="role-period">2021.08 — 2026.06</div>
+        </div>
+        <ul class="bullets">
+          <li>主导 T-Mobile 设备智能与分析诊断应用（EchoApp）的 Android 架构设计与演进（Kotlin 1.8 → 2.x、Jetpack Compose、Room、Coroutines/Flow），端到端交付 5 个核心业务模块，主导 20+ 迭代的团队代码评审与工程规范建设。</li>
+          <li>基于 <strong>Claude Code + MCP</strong> 搭建团队级 AI 辅助 Android 研发工作流，显著提升编码、重构与 Code Review 效率。</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-header">
+          <div class="role-title">自由职业 · 软件架构师 &amp; Android 研发负责人</div>
+          <div class="role-period">2015 — 2021</div>
+        </div>
+        <ul class="bullets">
+          <li><strong>Polarr 图片编辑器（2017–2019）：</strong>主力 Android 开发者，落地实时端侧机器学习（On-Device ML）图像处理方案，无需服务端往返。</li>
+          <li><strong>CSC IoT（2019–2021）&amp; Trustnote（2016–2018）：</strong>核心开发者 / Android 团队负责人，交付基于 Kotlin + Coroutines 的 IoT 应用、数字货币移动钱包及可复用 Android SDK。</li>
+          <li><strong>车联网 IoT &amp; 创业项目：</strong>架构基于 Android 的车载中控数据采集与分发平台（对接 OBD / 传感器），并为多家早期创业公司开发 AI 应用。</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-header">
+          <div class="role-title">博彦科技 Beyondsoft（美国西雅图驻场）· Android 开发工程师</div>
+          <div class="role-period">2011 — 2015</div>
+        </div>
+        <ul class="bullets">
+          <li>驻场服务<strong>微软</strong>（负责 Xbox SmartGlass Android 客户端开发）与<strong>三星</strong>（落地车联网技术并开发预装于三星设备的 AT&amp;T Message Backup &amp; Sync 应用）。</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-header">
+          <div class="role-title">软通动力 iSoftStone · 软件架构师</div>
+          <div class="role-period">2005 — 2011</div>
+        </div>
+        <ul class="bullets">
+          <li>带队交付企业级 J2EE 软件系统，包括中远（COSCO）货运物流核心系统。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>教育背景与专利</h2>
+      <ul class="bullets">
+        <li><strong>昆明理工大学</strong> — 计算机辅助设计 硕士（1994–1997）；采矿工程 学士（1990–1994）</li>
+        <li><strong>国际专利：</strong>US9859998B2 / EP3133549A1 — <em>用于识别和定位车内乘员并按需进行个性化的装置与方法</em></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    function setLang(lang, updateUrl) {
+      const normalized = (lang === 'zh') ? 'zh' : 'en';
+      document.body.setAttribute('data-lang', normalized);
+      document.documentElement.lang = normalized === 'zh' ? 'zh-CN' : 'en';
+      document.title = normalized === 'zh'
+        ? '郭大平 — 移动应用架构师（Android）& Agentic AI 工程师'
+        : 'Daping Guo — Mobile Application Architect & Agentic AI Practitioner';
+      document.getElementById('btn-en').classList.toggle('active', normalized === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', normalized === 'zh');
+      document.getElementById('btn-print').textContent = normalized === 'zh' ? '打印 / 导出 PDF' : 'Print / Save PDF';
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (normalized === 'zh') {
+          url.searchParams.set('lang', 'zh');
+        } else {
+          url.searchParams.delete('lang');
+        }
+        window.history.replaceState({}, '', url.toString());
+      }
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      if (q === 'zh' || q === 'cn' || window.location.hash === '#zh') {
+        setLang('zh', false);
+      } else {
+        setLang('en', false);
+      }
+    })();
+  </script>
 </body>
 </html>
